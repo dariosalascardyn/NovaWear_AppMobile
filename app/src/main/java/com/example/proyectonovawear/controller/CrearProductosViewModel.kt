@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 // --- Estado de la UI ---
-data class crearProductosUiState(
+data class CrearProductosUiState(
     val nombre: String = "",
     val precio: String = "",
     val descripcion: String = "",
@@ -35,8 +35,8 @@ class CrearProductosViewModel : ViewModel() {
 
     private val api = RetrofitProvider.create<ApiService>()
 
-    private val _state = MutableStateFlow(crearProductosUiState())
-    val state: StateFlow<crearProductosUiState> = _state.asStateFlow()
+    private val _state = MutableStateFlow(CrearProductosUiState())
+    val state: StateFlow<CrearProductosUiState> = _state.asStateFlow()
 
     init {
         cargarProductos()
@@ -94,6 +94,7 @@ class CrearProductosViewModel : ViewModel() {
             kotlinx.coroutines.delay(3000)
             try {
                 val nuevoProducto = Productos(
+                    id = System.currentTimeMillis(), // para que me genere un id automatico
                     nombre = s.nombre,
                     descripcion = s.descripcion,
                     talla = s.talla,

@@ -108,11 +108,13 @@ fun Productos(navController: NavController, appNavController: NavController, vie
 
                         Spacer(Modifier.height(30.dp))
                         Button(
-                            onClick = {navController.navigate("mensaje")},
+                            onClick = {
+                                navController.navigate("mensaje/${producto.id}/${producto.nombre}")
+                            },
                             modifier = Modifier.fillMaxWidth()
-
-                        )
-                        { Text("Enviar mensaje a vendedor")}
+                        ) {
+                            Text("Enviar mensaje a vendedor")
+                        }
                     }
                 }
             }

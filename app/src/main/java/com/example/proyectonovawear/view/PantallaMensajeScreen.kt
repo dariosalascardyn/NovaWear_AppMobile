@@ -27,7 +27,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.proyectonovawear.controller.ChatViewModel
 
 import com.example.proyectonovawear.model.Mensaje
 
@@ -35,16 +37,16 @@ import com.example.proyectonovawear.model.Mensaje
 // Composable de ejemplo para la pantalla de mensajes
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun pantallaMensaje(navController: NavController, appNavController: NavController) {
+fun pantallaMensaje(    navController: NavController,
+                        appNavController: NavController,
+                        productoId: Long,
+                        productoNombre: String,
+                        chatViewModel: ChatViewModel = viewModel()
+) {
     var nuevoMensaje by remember { mutableStateOf("") }
-    val listaMensajes = remember {
-        mutableStateOf(
-            listOf(
-                Mensaje(1, "Hola", "10:00", true),
-                Mensaje(2, "Que tal?", "10:01", false)
-            )
-        )
-    }
+    // Obtener el chat asociado al producto desde el ViewModel
+    val chat = chatViewModel.getChatForProduct(productoId, productoNombre)
+
 
     Scaffold(
         topBar = {
@@ -91,7 +93,7 @@ fun pantallaMensaje(navController: NavController, appNavController: NavControlle
 
             ) {
                 items(
-                    listaMensajes.value.reversed(),
+                    chat.mensajes.reversed(),
                     key = { it.id }
                 ) {  mensaje ->
                     tarjetaMensaje(mensaje = mensaje)
@@ -126,7 +128,7 @@ fun pantallaMensaje(navController: NavController, appNavController: NavControlle
 
                             )
                             // aqui agregamos el mensaje a la lista
-                            listaMensajes.value = listaMensajes.value + nuevoMensaje2
+                            chatViewModel.addMessage(productoId, productoNombre, nuevoMensaje2)
                             // se inicia vacio o se limpia el mesnaje
                             nuevoMensaje = " "
                         }

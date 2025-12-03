@@ -22,6 +22,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.proyectonovawear.controller.ChatViewModel
 import com.example.proyectonovawear.controller.CrearProductosViewModel
 
 import com.example.proyectonovawear.model.Destination
@@ -36,7 +37,7 @@ fun barraInferior(appNavController: NavController, listaProductos: MutableList<P
     val destinations = listOf(
         Destination("Productos", Icons.Default.ShoppingCart, "productos"),
         Destination("Mis Publicaciones", Icons.Default.AccountBox, "pantallaAgregar"),
-        Destination("Mensajes", Icons.Default.MailOutline, "mensaje")
+        Destination("Mensajes", Icons.Default.MailOutline, "listaChats")
     )
 
     Scaffold(
@@ -74,6 +75,8 @@ fun barraInferior(appNavController: NavController, listaProductos: MutableList<P
         }
     ) { innerPadding ->
         val crearProductosViewModel: CrearProductosViewModel = viewModel()
+        val chatViewModel: ChatViewModel = viewModel() // NUEVO: ViewModel compartido para chats
+
 
         NavHost(
             navController = navController,
@@ -101,8 +104,23 @@ fun barraInferior(appNavController: NavController, listaProductos: MutableList<P
                     viewModel = crearProductosViewModel
                 )
             }
-            composable("mensaje") {
-                pantallaMensaje(navController = navController, appNavController = appNavController)
+            composable("listaChats") {
+                //  pantalla general de mensajes como lista de chats
+                PantallaListaChats(navController = navController,
+                                    appNavController = appNavController,
+                                    chatViewModel = chatViewModel)
+            }
+
+            composable("mensaje/{productoId}/{productoNombre}") { backStackEntry ->
+                val productoId = backStackEntry.arguments?.getString("productoId")?.toLong() ?: 0L
+                val productoNombre = backStackEntry.arguments?.getString("productoNombre") ?: ""
+                pantallaMensaje(
+                    navController = navController,
+                    appNavController = appNavController,
+                    productoId = productoId,
+                    productoNombre = productoNombre,
+                    chatViewModel = chatViewModel
+                )
             }
         }
 
