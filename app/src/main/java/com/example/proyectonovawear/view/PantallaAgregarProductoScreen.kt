@@ -11,6 +11,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddPhotoAlternate
+import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -33,6 +34,7 @@ fun PantallaAgregarProductoScreen(
 ) {
     val state by viewModel.state.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
+    var mostrarCamara by remember { mutableStateOf(false) }
 
     val lanzadorGaleria = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -99,6 +101,15 @@ fun PantallaAgregarProductoScreen(
                     Spacer(Modifier.width(8.dp))
                     Text("Seleccionar Imagen")
                 }
+                OutlinedButton(
+                    onClick = { mostrarCamara = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !state.isCreating
+                ) {
+                    Icon(Icons.Default.CameraAlt, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Tomar foto")
+                }
             } else {
                 AsyncImage(
                     model = state.imagenUri,
@@ -148,6 +159,19 @@ fun PantallaAgregarProductoScreen(
 
                 }
             }
+
+
         }
+
+        if (mostrarCamara) {
+            CameraCaptureScreen(
+                onImageCaptured = { uri ->
+                    viewModel.oniImageChange(uri)
+                    mostrarCamara = false
+                },
+                onClose = { mostrarCamara = false }
+            )
+        }
+
     }
 }

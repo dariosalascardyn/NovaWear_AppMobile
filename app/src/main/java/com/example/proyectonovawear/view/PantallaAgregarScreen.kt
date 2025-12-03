@@ -50,7 +50,7 @@ fun pantallaAgregar(navController: NavController, appNavController: NavControlle
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Vestuario") }, // igual que en PantallaLogin
+                title = { Text("Mis Publicaciones") }, // igual que en PantallaLogin
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color(0xFF9E9E9E),
                     titleContentColor = Color.Black
@@ -61,11 +61,7 @@ fun pantallaAgregar(navController: NavController, appNavController: NavControlle
                             appNavController.navigate("login") {
                                 popUpTo("barraInferior") { inclusive = true }
                             }
-                        },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF9E9E9E),
-                            contentColor = Color(0xFF3F51B5)
-                        )
+                        }
                     ) {
                         Text("CERRAR SESIÓN")
                     }

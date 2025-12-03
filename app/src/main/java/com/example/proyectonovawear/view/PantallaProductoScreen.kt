@@ -48,7 +48,7 @@ fun Productos(navController: NavController, appNavController: NavController, vie
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Vestuario") },
+                title = { Text("Publicaciones") },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color(0xFF9E9E9E),
                     titleContentColor = Color.Black
